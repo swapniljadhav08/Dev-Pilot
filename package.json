@@ -1,0 +1,14 @@
+{
+  "name": "devpilot-ai",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace apps/web",
+    "dev:api": "mvn -q -f apps/api/pom.xml spring-boot:run",
+    "build:web": "npm run build --workspace apps/web",
+    "build:api": "mvn -q -f apps/api/pom.xml -DskipTests package"
+  }
+}

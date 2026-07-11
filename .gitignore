@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+coverage
+.vscode
+.idea
+*.log
+.DS_Store
+apps/api/target
+apps/api/.classpath
+apps/api/.project
+apps/api/.settings

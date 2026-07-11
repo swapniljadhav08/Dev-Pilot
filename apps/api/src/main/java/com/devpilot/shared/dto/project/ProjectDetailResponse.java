@@ -1,0 +1,11 @@
+package com.devpilot.shared.dto.project;
+
+public record ProjectDetailResponse(
+  String id,
+  String name,
+  String description,
+  String organizationId,
+  String organizationName,
+  String role
+) {
+}
