@@ -2,13 +2,28 @@
   "name": "devpilot-ai",
   "private": true,
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "frontend",
+    "shared-types"
   ],
   "scripts": {
-    "dev:web": "npm run dev --workspace apps/web",
-    "dev:api": "mvn -q -f apps/api/pom.xml spring-boot:run",
-    "build:web": "npm run build --workspace apps/web",
-    "build:api": "mvn -q -f apps/api/pom.xml -DskipTests package"
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "mvn -f backend/pom.xml spring-boot:run",
+    "build:frontend": "npm run build --workspace frontend",
+    "build:backend": "mvn -f backend/pom.xml -DskipTests package",
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "clean": "rimraf node_modules frontend/node_modules backend/target shared-types/node_modules"
+  },
+  "overrides": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "rimraf": "^5.0.5"
   }
 }

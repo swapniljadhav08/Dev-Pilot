@@ -1,0 +1,54 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/devpilot}
+    username: ${DB_USERNAME:devpilot}
+    password: ${DB_PASSWORD:devpilot}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+    locations: classpath:db/migration
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${SERVER_PORT:8081}
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:devpilot-secret-change-me}
+    access-token-expiry-minutes: ${APP_JWT_ACCESS_EXPIRY_MINUTES:15}
+    refresh-token-expiry-days: ${APP_JWT_REFRESH_EXPIRY_DAYS:7}
+  encryption:
+    key: ${APP_ENCRYPTION_KEY:devpilot-encryption-key-change-me}
+    cors:
+      allowed-origins:
+        - ${CORS_ORIGIN_1:http://localhost:3000}
+        - ${CORS_ORIGIN_2:http://127.0.0.1:3000}
+        - ${CORS_ORIGIN_3:http://localhost:5173}
+        - ${CORS_ORIGIN_4:http://127.0.0.1:5173}
+        - ${CORS_ORIGIN_5:http://localhost:8080}
+        - ${CORS_ORIGIN_6:http://127.0.0.1:8080}
+        - ${CORS_ORIGIN_7:http://localhost:8081}
+        - ${CORS_ORIGIN_8:http://127.0.0.1:8081}
+        - ${CORS_ORIGIN_9:http://localhost:8083}
+        - ${CORS_ORIGIN_10:http://127.0.0.1:8083}
+  workspace:
+    base-dir: ${APP_WORKSPACE_BASE_DIR:}
+  security:
+    # Set APP_COOKIE_SECURE=true in production (HTTPS). False by default for local dev.
+    cookie-secure: ${APP_COOKIE_SECURE:false}
+
+
+logging:
+  level:
+    com.devpilot: INFO
+    org.springframework.security: WARN
